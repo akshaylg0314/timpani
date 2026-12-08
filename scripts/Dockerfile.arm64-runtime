@@ -1,0 +1,5 @@
+FROM debian:bookworm-slim
+COPY . /
+WORKDIR /timpani-o
+EXPOSE 50052 7777
+ENTRYPOINT ["/timpani-o/timpani-o"]

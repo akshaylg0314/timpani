@@ -28,6 +28,20 @@ cd timpani
 
 Refer to the individual component READMEs below for specific build and setup instructions.
 
+For ARM64 cross-builds on an x86_64 Docker host (no QEMU):
+```bash
+# Input: an existing TIMPANI-N 2.0.0 reference DEB
+bash scripts/cross-build-arm64.sh /path/to/reference/timpani-n-2.0.0-Linux.deb
+```
+Outputs (filenames are fixed by the script):
+```text
+build/arm64/timpani-n-2.0.0-Linux-arm64.deb
+build/arm64/timpani-o-linux-arm64.tar
+```
+The reference DEB supplies package metadata, service and default configuration.
+
+TIMPANI-N forwards the toolchain to libbpf only for cross-builds; native commands are unchanged.
+
 ## Components
 
 ### [Sample Applications](sample-apps/README.md)
