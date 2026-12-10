@@ -31,10 +31,10 @@ COVERAGE_THRESHOLD=80
 echo "📂 Running tarpaulin for workspace" | tee -a "$LOG_FILE"
 mkdir -p "$COVERAGE_ROOT/workspace"
 
-TARPAULIN_OUTPUT=$(cargo tarpaulin --packages timpani-n timpani-o --out Html --out Lcov --out Xml \
+TARPAULIN_OUTPUT=$(cargo tarpaulin --engine Ptrace --packages timpani-n timpani-o --out Html --out Lcov --out Xml \
   --exclude-files "timpani-n/src/main.rs" "timpani-o/src/main.rs" \
   --output-dir "$COVERAGE_ROOT/workspace" \
-  --ignore-panics --no-fail-fast \
+  --ignore-panics --no-fail-fast -- --test-threads=1 \
   2>&1) || {
   echo "$TARPAULIN_OUTPUT" | tee -a "$LOG_FILE"
   echo "::error ::tarpaulin failed or no tests found" | tee -a "$LOG_FILE"
