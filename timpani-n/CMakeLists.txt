@@ -18,6 +18,13 @@ if(CONFIG_TRACE_BPF)
     message("CONFIG_TRACE_BPF is ON")
 
     include(ExternalProject)
+    set(LIBBPF_CROSS_BUILD_ARGS "")
+    if(CMAKE_CROSSCOMPILING)
+        find_package(PkgConfig REQUIRED)
+        set(LIBBPF_CROSS_BUILD_ARGS
+            CC=${CMAKE_C_COMPILER} AR=${CMAKE_AR} PKG_CONFIG=${PKG_CONFIG_EXECUTABLE}
+        )
+    endif()
 
     # Path to the shared libbpf in the TIMPANI root
     set(SHARED_LIBBPF_PATH "${CMAKE_SOURCE_DIR}/../libbpf")
@@ -26,7 +33,9 @@ if(CONFIG_TRACE_BPF)
     ExternalProject_Add(libbpf
         SOURCE_DIR "${SHARED_LIBBPF_PATH}"
         CONFIGURE_COMMAND ""
-        BUILD_COMMAND make -C <SOURCE_DIR>/src BUILD_STATIC_ONLY=1 DESTDIR=<BINARY_DIR> OBJDIR=<BINARY_DIR>/obj install
+        BUILD_COMMAND make -C <SOURCE_DIR>/src BUILD_STATIC_ONLY=1
+            ${LIBBPF_CROSS_BUILD_ARGS}
+            DESTDIR=<BINARY_DIR> OBJDIR=<BINARY_DIR>/obj install
         INSTALL_COMMAND ""
         BINARY_DIR "${CMAKE_BINARY_DIR}/libbpf"
     )
