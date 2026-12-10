@@ -28,6 +28,7 @@ echo "📂 Running tarpaulin for workspace" | tee -a "$LOG_FILE"
 mkdir -p "$COVERAGE_ROOT/workspace"
 
 TARPAULIN_OUTPUT=$(cargo tarpaulin --packages timpani-n timpani-o --out Html --out Lcov --out Xml \
+  --exclude-files "timpani-n/src/main.rs" "timpani-o/src/main.rs" \
   --output-dir "$COVERAGE_ROOT/workspace" \
   --ignore-panics --no-fail-fast \
   2>&1) || {
