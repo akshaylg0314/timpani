@@ -15,9 +15,13 @@ echo "🧪 Starting test coverage collection..." | tee -a "$LOG_FILE"
 
 cd "$PROJECT_ROOT/timpani_rust"
 
-if ! command -v cargo-tarpaulin &>/dev/null; then
-  echo "📦 Installing cargo-tarpaulin..." | tee -a "$LOG_FILE"
-  cargo install cargo-tarpaulin
+# Pinned: newer releases change test-binary handling and fail on CI runners.
+TARPAULIN_VERSION=0.32.7
+
+if ! command -v cargo-tarpaulin &>/dev/null || \
+  [ "$(cargo tarpaulin --version | awk '{print $NF}')" != "$TARPAULIN_VERSION" ]; then
+  echo "📦 Installing cargo-tarpaulin ${TARPAULIN_VERSION}..." | tee -a "$LOG_FILE"
+  cargo install cargo-tarpaulin --version "$TARPAULIN_VERSION" --locked --force
 fi
 
 export RUSTC_BOOTSTRAP=1
